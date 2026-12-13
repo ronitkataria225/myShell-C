@@ -75,7 +75,7 @@ int main(){
   HISTORY_STATE* myCurrentHistoryState = history_get_history_state();
   history_set_history_state(myCurrentHistoryState);
   if((r_history = read_history_range("history.txt", 0, 10)) != 0){
-    perror("Isuue with r_history");
+    //perror("Isuue with r_history");
   }
 
   rl_attempted_completion_function = my_completion;
