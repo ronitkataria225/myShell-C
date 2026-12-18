@@ -17,8 +17,10 @@ int bundle_builtins(struct command cmd, char* tempPath){
     //   restore_stderr(cmd, &saved_stderr);
     //   restore_stdout(cmd, &saved_stdout);
     //   continue;
+      return 1;
     }
     // printf("Entering G\n");
+    return 0;
 }
 
 int bundle_executables(struct command cmd, char* tempPath,char* execPath){
@@ -43,4 +45,6 @@ int bundle_executables(struct command cmd, char* tempPath,char* execPath){
         return 1;
       }
     }
+    
+    return 0;
 }

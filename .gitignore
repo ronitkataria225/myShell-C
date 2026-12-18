@@ -3,4 +3,5 @@ build/
 *.d
 /output
 history.txt
+valgrind.log
 history.txt-*.tmp

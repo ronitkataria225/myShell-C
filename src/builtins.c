@@ -6,7 +6,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include "command.h"
-#include "lexer.h"
+//#include "lexer.h"
 //#include "parser.h"
 #include "builtins.h"
 #include "executor.h"
@@ -74,7 +74,7 @@ int builtin_exit(struct command cmd){
 
 int type(struct command cmd, char* tempPath){
   if(strcmp(cmd.args[0], "type") == 0){
-    char* localPath[strlen(tempPath)+1];
+    //char* localPath[strlen(tempPath)+1];
     char execPath[strlen(tempPath)+1];
     for(int i=1; i<cmd.argc; i++){
       strcpy(execPath, tempPath);

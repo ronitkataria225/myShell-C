@@ -1,5 +1,6 @@
 #include "headers.h"
 
+static char** executablesList = NULL;
 
 const char* builtins[] = {
   "exit",
@@ -15,7 +16,7 @@ char *command_generator(const char *text, int state)
     static int index_builtin;
     static int index_exec;
     static int phase;
-    static char** executablesList = NULL;
+    
     if(executablesList == NULL){
       executablesList = makeExecutablesList();
     }
@@ -61,7 +62,7 @@ char **my_completion(const char *text, int start, int end)
 
 int main(){
   char* input = NULL;
-  size_t capacity = 0;
+  //size_t capacity = 0;
   struct command cmd;
   struct pipeline pipe;
   char *env_path = getenv("PATH");
@@ -72,10 +73,11 @@ int main(){
   int w_history;
   int r_history;
   using_history();
+  stifle_history(10);
   HISTORY_STATE* myCurrentHistoryState = history_get_history_state();
   history_set_history_state(myCurrentHistoryState);
-  if((r_history = read_history_range("history.txt", 0, 10)) != 0){
-    //perror("Isuue with r_history");
+  if((r_history = read_history("history.txt")) != 0){
+    perror("Isuue with r_history");
   }
 
   rl_attempted_completion_function = my_completion;
@@ -88,13 +90,13 @@ int main(){
     execPath[0] = '\0';
     //printf("$ ");
     //ssize_t len = getline(&input, &capacity, stdin);
-    char* input = readline("$ ");
+    input = readline("$ ");
     add_history(input);
     if((w_history = write_history("history.txt")) != 0){
       perror("Issue with w_history");
     }
     
-    ssize_t len = strlen(input);
+    size_t len = strlen(input);
     if(cmd.stderr_file != NULL){
       fprintf(stderr, "\n");
     }
@@ -130,6 +132,19 @@ int main(){
     }
 
     if(builtin_exit(cmd)){
+      free(input);
+      free(myCurrentHistoryState);
+      for(int f=0; f<cmd.argc; f++){
+        free(cmd.args[f]);
+      }
+      if(executablesList != NULL){
+        for(int i = 0; executablesList[i] != NULL; i++){
+          free(executablesList[i]);
+        }
+        free(executablesList);
+        executablesList = NULL;
+      }
+      clear_history();
       return 1;
     }
     

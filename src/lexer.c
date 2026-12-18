@@ -87,6 +87,7 @@ void lexer(char* input, struct command *cmd){
     //     printf("LEX\n");
     //     printf("%s\n", cmd->args[a]);
     // }
+    
 }
 
     //echo 'asdsd''sdasds' 'sdasd'

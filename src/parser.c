@@ -26,7 +26,7 @@ int parser(struct command* cmd, struct pipeline* pipe){
         if((strcmp(cmd->args[i], ">") == 0 || strcmp(cmd->args[i], "1>") == 0) && cmd->args[i+1] != NULL){
             cmd->redirectCode = 1;
             cmd->stdout_file = strdup(cmd->args[i+1]);
-            for(int j = i; j+2 < cmd->argc; j++){
+            for(j = i; j+2 < cmd->argc; j++){
                 cmd->args[j] = cmd->args[j+2];
             }
             cmd->argc -= 2;
@@ -35,7 +35,7 @@ int parser(struct command* cmd, struct pipeline* pipe){
         if((strcmp(cmd->args[i], ">>") == 0 || strcmp(cmd->args[i], "1>>") == 0) && cmd->args[i+1] != NULL){
             cmd->redirectCode = 11;
             cmd->stdout_file = strdup(cmd->args[i+1]);
-            for(int j = i; j+2 < cmd->argc; j++){
+            for(j = i; j+2 < cmd->argc; j++){
                 cmd->args[j] = cmd->args[j+2];
             }
             cmd->argc -= 2;
@@ -45,7 +45,7 @@ int parser(struct command* cmd, struct pipeline* pipe){
         if((strcmp(cmd->args[i], "2>") == 0) && cmd->args[i+1] != NULL){
             cmd->redirectCode = 2;
             cmd->stderr_file = strdup(cmd->args[i+1]);
-            for(int j = i; j+2 < cmd->argc; j++){
+            for(j = i; j+2 < cmd->argc; j++){
                 cmd->args[j] = cmd->args[j+2];
             }
             cmd->argc -= 2;
@@ -55,7 +55,7 @@ int parser(struct command* cmd, struct pipeline* pipe){
         if((strcmp(cmd->args[i], "2>>") == 0) && cmd->args[i+1] != NULL){
             cmd->redirectCode = 22;
             cmd->stderr_file = strdup(cmd->args[i+1]);
-            for(int j = i; j+2 < cmd->argc; j++){
+            for(j = i; j+2 < cmd->argc; j++){
                 cmd->args[j] = cmd->args[j+2];
             }
             cmd->argc -= 2;
