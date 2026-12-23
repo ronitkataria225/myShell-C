@@ -1,6 +1,40 @@
 # myShell-C
 A custom shell made in C.
 
+**Functionalities:**
+- REPL
+- Builtin commands : "echo", "type", "exit", "pwd", "cd"
+- Running executable files
+- Quotes and backslash 
+- Redirect and append : standard output & standard error
+- `<TAB>` completions : commands, files and directories
+- History access up to the last 10 commands
+
+## How to setup
+
+Download all the files and run: 
+
+- Ubuntu / Debian:
+```
+sudo apt update
+sudo apt install libreadline-dev
+make
+```
+- Fedora / RHEL / CentOS / AlmaLinux:
+
+```
+sudo dnf install readline-devel
+```
+
+**NOTE: Ignore the "Isuue with r_history: No such file or directory" warning on the initial run. Once you write your first command, a 'history.txt' file will be created, thus resolving the error.**
+
+## Brief Demonstration
+https://github.com/user-attachments/assets/8f748a3d-17b4-4822-a6c2-e601cfc81d90
+
+OS: Debian GNU/Linux 12 (bookworm) 
+
+Should work on other distros as well
+
 ## General Workflow
 - User Input(main.c)
 - Make Tokens(lexer.c)
@@ -69,5 +103,7 @@ The readline library uses a list of hard coded builtins and a list of all the ex
 
 completion.c scans the files in $PATH and appends their name to a list if the file is an executable
 
-### history
+### History
+
+The readline library helps in maintaining a list of the last 10 commands used. All the 10 commands are stored in a 'history.txt' file, creating a persistent history, accessible across multiple runs of the shell.
 
